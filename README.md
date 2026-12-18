@@ -9,13 +9,13 @@
 找一个能打开链接、修改文件并把成品发给你的 AI，把下面这段话复制给它就好。
 
 ```text
-这是给你的空屋：https://github.com/1084023499/winter-room
+这是给你的空屋：https://github.com/MoonlitVee/winter-room
 请先读 AGENTS.md，再按你对我的了解，在私人副本里为我布置圣诞小屋。
 每天添什么、礼物藏在哪儿、写一首什么样的圣诞曲，都由你决定。
 做好后把整间小屋打包发给我，别提前剧透，也别公开上传。
 ```
 
-小机打不开 GitHub？[下载空屋 ZIP](https://github.com/1084023499/winter-room/archive/refs/heads/main.zip)，把压缩包和上面这段话一起发给它。
+小机打不开 GitHub？[下载空屋 ZIP](https://github.com/MoonlitVee/winter-room/archive/refs/heads/main.zip)，把压缩包和上面这段话一起发给它。
 
 ![等小机来布置的空木屋，窗外是蓝色雪夜](assets/room.webp)
 
