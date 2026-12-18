@@ -68,7 +68,7 @@ body{background:radial-gradient(ellipse at top,#692f20,#241314 68%) fixed}
 #scene button.item::after{content:"✦";position:absolute;right:8%;top:0;color:#fff0bf;text-shadow:0 0 6px #ff9200;font-size:20px}
 #scene .item img{object-fit:contain}
 #scene button.item{min-width:36px}
-#scene .meat img{filter:drop-shadow(0 0 2px #ffaf6c88)}
+#scene .meat img{filter:drop-shadow(0 1px 2px #ffb46f99)}
 #scene .lost{animation:drop 1.4s ease-in both;pointer-events:none}
 @keyframes drop{0%,25%{opacity:1}100%{translate:0 130%;rotate:17deg;opacity:0}}
 @media(prefers-reduced-motion:reduce){#scene .lost{display:none}}
@@ -97,19 +97,19 @@ const story=[
 const items=[
  {asset:'cnChair',x:21,y:81,w:18,day:1},
  {asset:'cnTable',x:31,y:89,w:22,day:1},
- {file:'tree.webp',name:'腊味圣诞树',x:62,y:83,w:45,day:1},
+ {file:'tree.webp',name:'腊味圣诞树',x:62,y:83,w:45,day:1,z:415},
  {asset:'dog',x:65,y:95,w:16,day:3,until:6,note:'报告！我闻过了，每根都很香。'},
  {asset:'dog',x:65,y:95,w:16,day:7,until:7,note:'不知道，没吃过，没见过。'},
  {asset:'dog',x:65,y:95,w:16,day:8,note:'我的鸭肉吃完了。你们慢慢吃，我去占椅子。'},
  {file:'dish.webp',name:'蒜苗炒腊肉',x:31,y:78,w:15,day:8,z:490,gift:{day:8,title:'川西小院 · 圣诞账单',text:'蒜苗炒腊肉　一盘\n麻辣香肠　三根\n白水煮鸭肉　小狗专供\n\n合计　陪我多坐一会儿。\n\n你洗碗？骗你的。碗放那儿，我来。'}}
 ];
 function hang(file,x,y,w,day,until=8){
- items.push({file:file+'.webp',name:'麻辣香肠',x,y,w,day,until,z:411})
+ items.push({file:file+'.webp',name:'麻辣香肠',x,y,w,day,until,z:430})
 }
-hang('chain',62,49,20,1);
+hang('chain',62,54,20,1);
 hang('bunch',53,60,5.8,2);
 hang('bunch',70,58,5.7,3);
-hang('chain',62,70,31,4);
+hang('chain',62,75,31,4);
 hang('bunch',48,73,5.5,5);
 hang('bunch',76,72,5.5,5);
 hang('bunch',62,61,6.5,6,6);
