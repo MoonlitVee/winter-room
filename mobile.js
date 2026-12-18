@@ -38,7 +38,7 @@ function validate(data){
  const {plan:r,art={}}=data;
  if(!r||!Array.isArray(r.days)||!r.days.length||r.days.length>366||!Array.isArray(r.items)||r.items.length>500||!/^\d{4}-\d\d-\d\d$/.test(r.start)||!Number.isFinite(Date.parse(r.start))||typeof r.title!=='string')throw Error();
  for(const [k,v] of Object.entries(art))if(!/^[\w. -]+\.(webp|jpe?g|png)$/i.test(k)||typeof v!=='string'||!/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(v))throw Error();
- if(r.background&&!own(art,r.background))throw Error();
+ if(r.background&&!own(art,r.background)&&!['room.webp','aurora.webp','kyoto.webp','paris.webp','loft.webp'].includes(r.background))throw Error();
  for(const item of r.items){
  if(item.file?!own(art,item.file):!own(window.catalog,item.asset))throw Error();
  if(![item.x,item.y,item.w,item.day].every(Number.isFinite)||item.w<=0)throw Error();
@@ -54,19 +54,45 @@ try{const raw=localStorage.getItem(key);if(raw)saved=validate(JSON.parse(raw))}c
 function openRoom(data){
  window.roomPlan=data.plan;window.roomArt=data.art||{};
 }
+const chooser=document.createElement('div');
+chooser.className='houses';
+bar.before(chooser);
+style.textContent+=`
+.houses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.houses button{font:12px/1.8 system-ui;color:#efdbc6;padding:3px;border-radius:10px;border:1px solid transparent}
+.houses img{display:block;width:100%;height:clamp(36px,10vw,66px);object-fit:cover;border-radius:7px}
+.houses [aria-pressed=true]{border-color:#f5cf91;background:#ffddae18;color:#ffe1ac}
+@media(max-width:480px){.houses button{font-size:11px}.houses{gap:2px}}
+.empty #scene .item,.empty #agent{display:none!important}
+`;
+const mode=document.createElement('button');
+mode.textContent='看空屋';
+bar.firstChild.replaceWith(mode);
+mode.style.display='block';
+mode.onclick=()=>{mode.textContent=pan.classList.toggle('empty')?'看布置':'看空屋'};
 const demo=()=>{
- const id=location.hash ? Number(location.hash.slice(1)) : 1;
- const sample=window.examples[id]||window.examples[0];
- openRoom({plan:{...sample,start:'2020-12-18'}});
- bar.querySelector('span').textContent='样板房  ·  点摆件找惊喜';
- document.querySelector('header small').textContent='✦  样板房';
- for(const [i,r] of window.examples.entries()){
- const b=document.createElement('button');b.textContent=r.title;b.onclick=()=>{location.hash=String(i);location.reload()};footer.lastChild.append(b)
+ const names=window.roomTypes;
+ const chosen=location.hash.slice(1);
+ const id=chosen && names[Number(chosen)] ? Number(chosen) : 3;
+ function select(i){
+  const sample=window.examples[i];
+  openRoom({plan:{...sample,start:'2020-12-18'}});
+  for(const b of chooser.children)b.setAttribute('aria-pressed',b.dataset.index===String(i));
  }
+ document.querySelector('header small').textContent='✦  样板房';
+ for(const i of [1,3,0,4,2]){
+  const b=document.createElement('button'),img=new Image();
+  b.dataset.index=i;img.alt='';img.src='assets/'+(window.examples[i].background||'room.webp');
+  b.append(img,names[i]);b.onclick=()=>{
+   select(i);reloadRoom();
+   if(location.protocol!=='file:')history.replaceState(null,'','#'+i)
+  };chooser.append(b)
+ }
+ select(id)
 };
 function personal(data){
  openRoom(data);back.hidden=false;footer.lastChild.replaceChildren();
- bar.querySelector('span').textContent='我的小屋  ·  点点小机和摆件';
+ chooser.hidden=true;pan.classList.remove('empty');mode.hidden=true;document.querySelector('header small').textContent='✦  我的小屋';
  status.textContent='已记在此浏览器。回到样板房会清除这里的副本，请保留原文件。'
 }
 if(saved)personal(saved);else demo();

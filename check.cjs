@@ -9,6 +9,7 @@ for(const file of ['music.js','room.js']) new vm.Script(fs.readFileSync(file,'ut
 const {catalog,examples,roomPlan,scores}=ctx.window;
 for(const key of Object.keys(catalog)) assert(fs.existsSync('assets/'+key+'.webp'),key);
 for(const plan of [roomPlan,...examples]){
+  if(plan.background) assert(fs.existsSync("assets/"+plan.background),plan.background);
   assert(plan.days.length && Number.isFinite(Date.parse(plan.start)));
   for(const item of plan.items){
     assert(item.day>=1 && item.day<=plan.days.length);

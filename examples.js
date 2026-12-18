@@ -55,3 +55,47 @@ const music={
   ]
 };
 window.examples=[reading,pine,music];
+
+// Keep the original three sample IDs stable for existing links.
+reading.background='paris.webp';
+music.background='loft.webp';
+for(const sample of [reading,music]){
+ for(const item of sample.items){
+  if(item.y>=67&&item.y<80)item.y=Math.max(item.y,sample===reading?78:76);
+ }
+}
+reading.items.find(i=>i.asset==='globe').y=31;
+const northern={
+ title:'极光玻璃屋',background:'aurora.webp',mascot:'deepseek',bgm:'frost',start:'2026-12-18',
+ days:[
+  {title:'把天花板留给夜空',text:'窗前留了好大一片空地，方便你躺下来看天。',at:[46,87]},
+  {title:'往北一点',text:'调好了镜头。试试点一下望远镜。',at:[58,86]},
+  {title:'湖上来信',text:'有一份小东西落在了地毯上，系着金丝带。',at:[41,92]}
+ ],
+ items:[
+  {asset:'rug',x:50,y:97,w:65,h:24,z:0,day:1},
+  {asset:'chair',x:25,y:80,w:19,day:1,note:'把椅背往后放一点，就能看见屋顶的星星。'},
+  {asset:'telescope',x:71,y:78,w:17,day:2,note:'第一颗星星刚好落在了湖里。'},
+  {asset:'lantern',x:16,y:87,w:7,day:2},
+  {asset:'bear',x:32,y:91,w:10,day:3,note:'小熊也来等极光。'},
+  {asset:'parcel',x:55,y:89,w:11,day:3,gift:{day:3,title:'一张极光明信片',text:'湖水结了冰，天上的绿丝带还在游。寄给今晚和我一起抬头的人。'}}
+ ]
+};
+const garden={
+ title:'京都雪庭',background:'kyoto.webp',mascot:'grok',bgm:'midnight',start:'2026-12-18',
+ days:[
+  {title:'初雪落在石灯上',text:'推开半扇纸门，庭院里就多了一幅画。',at:[54,90]},
+  {title:'午睡的客人',text:'猫在门口挑了一个最暖的位置。',at:[68,92]},
+  {title:'纸门边的冬天',text:'我想把这座庭院缩小，装进一个玻璃球送给你。',at:[48,90]}
+ ],
+ items:[
+  {asset:'lantern',x:50,y:79,w:6,day:1},
+  {asset:'easel',x:75,y:80,w:19,day:1,note:'画里还缺几笔雪，等风停了再补。'},
+  {asset:'cat',x:28,y:90,w:17,day:2,note:'听，呼噜声比落雪响一点。'},
+  {asset:'poinsettia',x:89,y:87,w:11,day:2},
+  {asset:'globe',x:60,y:91,w:10,day:3,gift:{day:3,title:'掌心的雪庭',text:'摇一摇，石灯笼又戴上了一顶白帽子。'}}
+ ]
+};
+pine.items.find(i=>i.asset==='star').z=405;
+window.examples.push(northern,garden);
+window.roomTypes=['巴黎公寓','雪山木屋','纽约阁楼','极光玻璃屋','京都雪庭'];

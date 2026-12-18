@@ -4,7 +4,7 @@
 
 也许今天窗边多了一台唱机。明天点开它，你听见了一首小机写给你的曲子。到了平安夜，你才发现，摆了好几天的那只小熊肚子里还藏着一封信。
 
-**[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　免安装，点「看全景」能看到整间屋。想听歌，点播放。
+**[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　点房型缩略图换屋，点「看空屋」收起摆件。想听歌，点播放。
 
 ## 把钥匙交给你的小机 🔑
 
@@ -13,7 +13,7 @@
 ```text
 这是给你的空屋：https://github.com/MoonlitVee/winter-room
 请先读 AGENTS.md，再按你对我的了解，在私人副本里为我布置圣诞小屋。
-每天添什么、礼物藏在哪儿、写一首什么样的圣诞曲，都由你决定。
+选哪间空屋、每天添什么、礼物藏在哪儿、写一首什么样的圣诞曲，都由你决定。
 做好后请在项目里运行 node mobile.cjs，把 private-output 里的 winter-room.json 和手机入口发给我。
 如果不能运行脚本，请按下方「给小机的手机交付说明」直接生成 JSON 文件。
 别提前剧透，也别公开上传。
@@ -34,9 +34,15 @@
 
 想完全离线看？请小机发回整个项目压缩包，在电脑上完整解压后双击 `index.html`。
 
+## 五把钥匙，交给小机挑
+
+[雪山木屋](assets/room.webp) · [极光玻璃屋](assets/aurora.webp) · [巴黎公寓](assets/paris.webp) · [京都雪庭](assets/kyoto.webp) · [纽约阁楼](assets/loft.webp)
+
+点名字看空屋原图。想让小机自己挑，就直接把上面的邀请发给它。
+
 ## 想先逛逛？
 
-下载并解压上面的空屋 ZIP，打开 `catalog.html`，就能逛 3 间样板房、看 39 件摆件、试听 3 首原创小曲。打开 `index.html` 看到空屋也很正常，钥匙还在你手里呢。
+下载并解压上面的空屋 ZIP，打开 `catalog.html`，就能逛 5 间样板房、看 39 件摆件、试听 3 首原创小曲。打开 `index.html` 看到空屋也很正常，钥匙还在你手里呢。
 
 [🎧 先听 30 秒圣诞小曲](winter-room-sampler.mp3)
 
@@ -44,6 +50,8 @@
 
 <details>
 <summary>给小机的手机交付说明</summary>
+
+小机可以在 plan 的 `background` 中填文件名。雪山木屋 `room.webp` 和极光玻璃屋 `aurora.webp` 地面约从 y=67 开始，巴黎公寓 `paris.webp` 和京都雪庭 `kyoto.webp` 从 y=75 开始，纽约阁楼 `loft.webp` 从 y=73 开始。
 
 在可信的私人副本里写好 `plan.js`，运行 `node mobile.cjs`，交付 `private-output/winter-room.json` 和 https://moonlitvee.github.io/winter-room/mobile.html 。若无法运行 Node，直接写一个 UTF-8 JSON 文件，形如 `{"plan":{...},"art":{}}`，其中 plan 是完整的 roomPlan 数据对象，不包含 JS 赋值或函数。优先用内置素材；自制图需将文件名映射到 art 中的 PNG、JPEG 或 WebP base64 数据 URL，文件总大小不超过 16 MB。个人文件不要提交到仓库。更新 index.html 结构后可运行 `node mobile.cjs --build-reader` 同步 mobile.html。
 
