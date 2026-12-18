@@ -1,10 +1,19 @@
-const $=s=>document.querySelector(s), room=$('#scene'), agent=$('#agent'), p=window.roomPlan;
+const $=s=>document.querySelector(s), room=$('#scene'), agent=$('#agent');
+let p=window.roomPlan;
+function assetUrl(name){return window.roomArt?.[name]||"assets/"+name}
 const midnight=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 const latest=()=>Math.min(p.days.length-1,Math.floor((midnight()-Date.parse(p.start))/86400000));
 let today=latest(), selected=today;
+function configureRoom(){
 $('h1').textContent=document.title=p.title;
-if(p.background)room.style.backgroundImage='url("assets/'+p.background+'")';
+room.style.backgroundImage=p.background?'url("'+assetUrl(p.background)+'")':'';
 agent.querySelectorAll('.mascot-art').forEach(el=>el.toggleAttribute('hidden',!el.classList.contains('art-'+p.mascot)));
+}
+configureRoom();
+function reloadRoom(){
+ p=window.roomPlan;today=selected=latest();configureRoom();draw();
+ const pan=$('.pan');pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2
+}
 function popup(title,text){
   $('dialog h2').textContent=title;$('dialog p').textContent=text;$('dialog').showModal()
 }
@@ -25,9 +34,9 @@ function draw(){
     if(item.day>selected+1||selected+1>(item.until??Infinity))continue;
     const gift=item.gift&&item.gift.day<=selected+1?item.gift:null;
     const el=document.createElement(gift||item.note?'button':'div');
-    const img=new Image();img.src='assets/'+(item.file||item.asset+'.webp');
+    const img=new Image();img.src=assetUrl(item.file||item.asset+'.webp');
     img.alt=item.name||window.catalog[item.asset]||'摆件';
-    el.className='item';el.append(img);place(el,item);
+    el.className=gift?'item gift':'item';el.append(img);place(el,item);
     if(el.tagName==='BUTTON')el.onclick=()=>popup(gift?.title||img.alt,gift?.text||item.note);
     room.append(el)
   }

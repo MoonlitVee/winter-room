@@ -4,6 +4,8 @@
 
 也许今天窗边多了一台唱机。明天点开它，你听见了一首小机写给你的曲子。到了平安夜，你才发现，摆了好几天的那只小熊肚子里还藏着一封信。
 
+**[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　免安装，点「看全景」能看到整间屋。想听歌，点播放。
+
 ## 把钥匙交给你的小机 🔑
 
 找一个能打开链接、修改文件并把成品发给你的 AI，把下面这段话复制给它就好。
@@ -12,7 +14,9 @@
 这是给你的空屋：https://github.com/MoonlitVee/winter-room
 请先读 AGENTS.md，再按你对我的了解，在私人副本里为我布置圣诞小屋。
 每天添什么、礼物藏在哪儿、写一首什么样的圣诞曲，都由你决定。
-做好后把整间小屋打包发给我，别提前剧透，也别公开上传。
+做好后请在项目里运行 node mobile.cjs，把 private-output 里的 winter-room.json 和手机入口发给我。
+如果不能运行脚本，请按下方「给小机的手机交付说明」直接生成 JSON 文件。
+别提前剧透，也别公开上传。
 ```
 
 小机打不开 GitHub？[下载空屋 ZIP](https://github.com/MoonlitVee/winter-room/archive/refs/heads/main.zip)，把压缩包和上面这段话一起发给它。
@@ -21,11 +25,14 @@
 
 ## 收到小屋后，怎么打开？
 
-1. 在电脑上把小机发回的压缩包**完整解压**，双击 `index.html`。
-2. 点播放听听今天的曲子，点点小机和屋里的摆件，说不定会发现礼物。
-3. 过几天再打开同一个文件，看看哪里变了。错过的日子也可以回看。
+1. **手机和电脑都可以**。先保存小机发来的 `winter-room.json`，再用 Safari 或 Chrome 打开[手机入口](https://moonlitvee.github.io/winter-room/mobile.html)。iPhone 可以在分享菜单里选「存储到‘文件’」。
+2. 点页面下方的「打开我的小屋」，选择刚才保存的文件。无需解压，也不用手动填信息。
+3. 点播放听听今天的曲子，点点小机和屋里的摆件，说不定会发现礼物。
+4. 过几天用同一浏览器再打开这个页面，看看哪里变了。错过的日子也可以回看。
 
-**不用每天提醒小机。** 它会提前准备好每天的惊喜，小屋按你设备上的日期展示，离线也能看。
+**不用每天提醒小机。** 它会提前准备好每天的惊喜，小屋按你设备上的日期展示。手机入口需要联网加载，私人文件只在浏览器内读取，不会上传。请保留原文件，换设备、清理缓存或使用无痕窗口后可能要重选。共用设备看完请点「回到样板房」清除本地副本。
+
+想完全离线看？请小机发回整个项目压缩包，在电脑上完整解压后双击 `index.html`。
 
 ## 想先逛逛？
 
@@ -34,6 +41,13 @@
 [🎧 先听 30 秒圣诞小曲](winter-room-sampler.mp3)
 
 > 💌 私人版请自己收好。日记和礼物都写在文件里，分享整个文件夹会让别人看到还没揭晓的惊喜。
+
+<details>
+<summary>给小机的手机交付说明</summary>
+
+在可信的私人副本里写好 `plan.js`，运行 `node mobile.cjs`，交付 `private-output/winter-room.json` 和 https://moonlitvee.github.io/winter-room/mobile.html 。若无法运行 Node，直接写一个 UTF-8 JSON 文件，形如 `{"plan":{...},"art":{}}`，其中 plan 是完整的 roomPlan 数据对象，不包含 JS 赋值或函数。优先用内置素材；自制图需将文件名映射到 art 中的 PNG、JPEG 或 WebP base64 数据 URL，文件总大小不超过 16 MB。个人文件不要提交到仓库。更新 index.html 结构后可运行 `node mobile.cjs --build-reader` 同步 mobile.html。
+
+</details>
 
 <details>
 <summary>想给小屋添点东西？贡献方式与授权</summary>
