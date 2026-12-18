@@ -99,3 +99,48 @@ const garden={
 pine.items.find(i=>i.asset==='star').z=405;
 window.examples.push(northern,garden);
 window.roomTypes=['巴黎公寓','雪山木屋','纽约阁楼','极光玻璃屋','京都雪庭'];
+
+window.examples.push({
+ title:'川西小院',background:'chengdu.webp',mascot:'gpt',bgm:'midnight',start:'2026-12-18',
+ days:[
+  {title:'雨落竹梢，橘子熟了',text:'雨从瓦檐滴到青石板上。我把椅子搬到了听得最清楚的地方。',at:[54,91]},
+  {title:'屋头暖和',text:'才去剥了个橘子，回来就发现，最暖和的位置已经有主了。',at:[43,93]},
+  {title:'摆个龙门阵',text:'小树搬到了窗边。树下那只盒子，拆开看看嘛。',at:[51,94],whisper:'快进来坐，橘子甜得很。'}
+ ],
+ items:[
+  {asset:'chair',x:27,y:82,w:19,day:1,note:'竹灯下的座位，给你留起的。'},
+  {asset:'rug',x:48,y:98,w:56,h:19,z:0,day:1},
+  {asset:'dog',x:30,y:94,w:13,day:2,note:'听见剥橘子的声音，耳朵动了一下。'},
+  {asset:'fir',x:75,y:80,w:24,day:3},
+  {asset:'parcel',x:64,y:91,w:11,day:3,gift:{day:3,title:'一张成都慢车票',text:'起点　竹灯底下\n终点　等雨停了再说\n\n今天的行程只有一件事，陪你把一筐橘子慢慢吃完。'}}
+ ]
+},{
+ title:'江南雪窗',background:'suzhou.webp',mascot:'deepseek',bgm:'frost',start:'2026-12-18',
+ days:[
+  {title:'借窗作画',text:'这边的窗子是圆的。几枝梅花从左边探进来，省了我买画框的钱。',at:[60,92]},
+  {title:'石桥边上',text:'我画了半天的雪，猫踩了四朵梅花上去。',at:[46,91]},
+  {title:'寄一场初雪',text:'画纸太大，装不进信封。你猜我最后寄了什么？',at:[58,90]}
+ ],
+ items:[
+  {asset:'easel',x:76,y:83,w:21,day:1,note:'画里那座桥，走七步就到了对岸。'},
+  {asset:'cat',x:29,y:89,w:16,day:2,note:'画家已经收工了。'},
+  {asset:'lantern',x:86,y:88,w:7,day:2},
+  {asset:'letter',x:44,y:92,w:10,day:3,gift:{day:3,title:'落梅一瓣',text:'信纸摊开，一朵压平的小红梅掉在你手心。\n\n背面有行小字，约你明年桥上见。'}}
+ ]
+},{
+ title:'北平四合院',background:'beijing.webp',mascot:'claude',bgm:'bells',start:'2026-12-18',
+ days:[
+  {title:'柿子留在树上',text:'院里落了雪，树梢还挂着几颗柿子。远远看过去，像一串小灯笼。',at:[61,92]},
+  {title:'雪地里的马蹄印',text:'窗外的雪上多了一溜小脚印。问问那匹木马，昨晚跑哪儿去了？',at:[47,91]},
+  {title:'灯笼亮了',text:'趁着天还没黑透，来拆树底下那摞礼盒吧。',at:[51,93]}
+ ],
+ items:[
+  {asset:'fir',x:31,y:82,w:27,day:1},
+  {asset:'bow',x:31,y:44,w:7,z:430,day:1},
+  {asset:'horse',x:71,y:87,w:18,day:2,note:'嘘，替隔壁的小朋友送了趟礼物。'},
+  {asset:'bear',x:84,y:93,w:10,day:2},
+  {asset:'gifts',x:35,y:93,w:16,day:3,gift:{day:3,title:'柿柿如意',text:'打开最小的盒子，里面是一枚柿子形的小铃铛。\n\n轻轻一摇，屋檐上的雪便簌簌落了下来。'}}
+ ]
+});
+window.roomTypes.push('川西小院','江南雪窗','北平四合院');
+window.roomOrder=[5,6,7,1,3,0,4,2];
