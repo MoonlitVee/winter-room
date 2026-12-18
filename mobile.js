@@ -112,3 +112,19 @@ file.onchange=async()=>{
  finally{file.value=''}
 };
 })();
+
+// Only the public Chengdu sample gets a second doorway.
+(()=>{
+ const scene=document.querySelector('#scene'),dialog=document.querySelector('dialog');
+ const link=document.createElement('a');
+ link.href='chuan.html';link.textContent='闻到香味了？去树背后看看 →';
+ link.style.cssText='display:block;margin-top:16px;background:#7c3023;color:#fff4de;text-align:center';
+ scene.addEventListener('click',e=>{
+  if(!document.querySelector('.houses').hidden &&
+    window.roomPlan.background==='chengdu.webp' &&
+    e.target.closest('button.item')?.querySelector('img')?.alt==='中国结灯笼圣诞树'){
+   dialog.append(link)
+  }
+ });
+ dialog.addEventListener('close',()=>link.remove());
+})();
