@@ -71,6 +71,9 @@ bar.firstChild.replaceWith(mode);
 mode.style.display='block';
 mode.onclick=()=>{mode.textContent=pan.classList.toggle('empty')?'看布置':'看空屋'};
 const demo=()=>{
+ const gallery=document.createElement('a');
+ gallery.href='catalog.html?v=9#collection';gallery.textContent='逛素材图鉴 · 中式 / 日式 / 欧式';
+ footer.lastChild.append(gallery);
  const names=window.roomTypes;
  const chosen=location.hash.slice(1);
  const id=chosen && names[Number(chosen)] ? Number(chosen) : 5;

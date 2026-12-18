@@ -2,17 +2,18 @@ const reading={
   bgm:'frost',
   title:'雪夜书房',mascot:'claude',start:'2026-12-18',
   days:[
-    {title:'先挑一本书',text:'把书架搬到壁灯下面，书脊上的烫金全都亮了。',at:[44,88]},
-    {title:'给窗边留个座',text:'挑了张能窝进去的沙发。',at:[55,90]},
-    {title:'今晚读到哪儿',text:'可可在小桌上。翻翻书架，里面夹了张纸条。',at:[65,94]}
+    {title:'生起炉火',text:'壁炉上方挂了面金镜子，坐在窗边也能看见烛光。',at:[44,88]},
+    {title:'给窗边留个座',text:'挑了把绿绒椅，书摊在膝上，茶就搁在手边。',at:[55,90]},
+    {title:'今晚读到哪儿',text:'读到第一场雪的时候，看看树下的礼盒。',at:[58,94]}
   ],
   items:[
-    {asset:'shelf',x:59,y:69,w:24,day:1,note:'最顺手的那一格留给你。',gift:{day:3,title:'一张书签',text:'愿你每晚都能留一点只属于自己的时间。'}},
-    {asset:'fire',x:84,y:73,w:27,day:1},
+    {asset:'euGift',x:73,y:92,w:11,day:3,gift:{day:3,title:'一张书签',text:'愿你每晚都能留一点只属于自己的时间。'}},
+    {asset:'euFire',x:55,y:78,w:27,day:1},
     {asset:'rug',x:42,y:96,w:55,h:25,day:2,z:0},
-    {asset:'sofa',x:21,y:78,w:37,day:2},
-    {asset:'table',x:39,y:88,w:15,day:3,note:'加了两颗棉花糖。'},
-    {asset:'globe',x:58,y:24,w:6,day:3}
+    {asset:'euChair',x:23,y:81,w:20,day:2},
+    {asset:'euTable',x:37,y:87,w:12,day:2,note:'第二杯茶刚好晾到能入口。'},
+    {asset:'euMirror',x:55,y:42,w:13,day:1},
+    {asset:'euTree',x:82,y:81,w:29,day:3}
   ]
 };
 const pine={
@@ -64,7 +65,7 @@ for(const sample of [reading,music]){
   if(item.y>=67&&item.y<80)item.y=Math.max(item.y,sample===reading?78:76);
  }
 }
-reading.items.find(i=>i.asset==='globe').y=31;
+
 const northern={
  title:'极光玻璃屋',background:'aurora.webp',mascot:'deepseek',bgm:'frost',start:'2026-12-18',
  days:[
@@ -85,15 +86,15 @@ const garden={
  title:'京都雪庭',background:'kyoto.webp',mascot:'grok',bgm:'midnight',start:'2026-12-18',
  days:[
   {title:'初雪落在石灯上',text:'推开半扇纸门，庭院里就多了一幅画。',at:[54,90]},
-  {title:'午睡的客人',text:'猫在门口挑了一个最暖的位置。',at:[68,92]},
-  {title:'纸门边的冬天',text:'我想把这座庭院缩小，装进一个玻璃球送给你。',at:[48,90]}
+  {title:'被炉里的冬天',text:'橘子放在被炉上。招财猫举了半天的手，给它也留一个吧。',at:[68,92]},
+  {title:'纸门边的冬天',text:'树下的绿布包里，藏着一座会下雪的小庭院。',at:[48,90]}
  ],
  items:[
-  {asset:'lantern',x:50,y:79,w:6,day:1},
-  {asset:'easel',x:75,y:80,w:19,day:1,note:'画里还缺几笔雪，等风停了再补。'},
-  {asset:'cat',x:28,y:90,w:17,day:2,note:'听，呼噜声比落雪响一点。'},
-  {asset:'poinsettia',x:89,y:87,w:11,day:2},
-  {asset:'globe',x:60,y:91,w:10,day:3,gift:{day:3,title:'掌心的雪庭',text:'摇一摇，石灯笼又戴上了一顶白帽子。'}}
+  {asset:'jpLamp',x:48,y:78,w:8,day:1},
+  {asset:'jpTree',x:75,y:80,w:32,day:1,note:'最上面那只纸鹤，试飞了三回才停稳。'},
+  {asset:'jpKotatsu',x:26,y:90,w:32,day:2,note:'再坐五分钟就起来。半小时前我也是这么想的。'},
+  {asset:'jpCat',x:88,y:87,w:8,day:2},
+  {asset:'jpGift',x:64,y:91,w:12,day:3,gift:{day:3,title:'掌心的雪庭',text:'摇一摇，石灯笼又戴上了一顶白帽子。'}}
  ]
 };
 pine.items.find(i=>i.asset==='star').z=405;
@@ -108,11 +109,12 @@ window.examples.push({
   {title:'摆个龙门阵',text:'小树搬到了窗边。树下那只盒子，拆开看看嘛。',at:[51,94],whisper:'快进来坐，橘子甜得很。'}
  ],
  items:[
-  {asset:'chair',x:27,y:82,w:19,day:1,note:'竹灯下的座位，给你留起的。'},
-  {asset:'rug',x:48,y:98,w:56,h:19,z:0,day:1},
+  {asset:'cnChair',x:21,y:83,w:20,day:1,note:'竹灯下的座位，给你留起的。'},
+  {asset:'cnTable',x:40,y:81,w:21,day:1},
+  {asset:'cnOranges',x:15,y:91,w:11,day:2},
   {asset:'dog',x:30,y:94,w:13,day:2,note:'听见剥橘子的声音，耳朵动了一下。'},
-  {asset:'fir',x:75,y:80,w:24,day:3},
-  {asset:'parcel',x:64,y:91,w:11,day:3,gift:{day:3,title:'一张成都慢车票',text:'起点　竹灯底下\n终点　等雨停了再说\n\n今天的行程只有一件事，陪你把一筐橘子慢慢吃完。'}}
+  {asset:'cnTree',x:75,y:81,w:33,day:3,note:'树尖够不着，最后踩着竹椅才系好中国结。'},
+  {asset:'cnGift',x:66,y:92,w:12,day:3,gift:{day:3,title:'一张成都慢车票',text:'起点　竹灯底下\n终点　等雨停了再说\n\n今天的行程只有一件事，陪你把一筐橘子慢慢吃完。'}}
  ]
 },{
  title:'江南雪窗',background:'suzhou.webp',mascot:'deepseek',bgm:'frost',start:'2026-12-18',
@@ -122,9 +124,10 @@ window.examples.push({
   {title:'寄一场初雪',text:'画纸太大，装不进信封。你猜我最后寄了什么？',at:[58,90]}
  ],
  items:[
-  {asset:'easel',x:76,y:83,w:21,day:1,note:'画里那座桥，走七步就到了对岸。'},
+  {asset:'cnScreen',x:77,y:78,w:32,day:1},
+  {asset:'easel',x:67,y:84,w:17,day:1,note:'画里那座桥，走七步就到了对岸。'},
   {asset:'cat',x:29,y:89,w:16,day:2,note:'画家已经收工了。'},
-  {asset:'lantern',x:86,y:88,w:7,day:2},
+  {asset:'cnPlum',x:85,y:88,w:16,day:2},
   {asset:'letter',x:44,y:92,w:10,day:3,gift:{day:3,title:'落梅一瓣',text:'信纸摊开，一朵压平的小红梅掉在你手心。\n\n背面有行小字，约你明年桥上见。'}}
  ]
 },{
@@ -135,8 +138,9 @@ window.examples.push({
   {title:'灯笼亮了',text:'趁着天还没黑透，来拆树底下那摞礼盒吧。',at:[51,93]}
  ],
  items:[
-  {asset:'fir',x:31,y:82,w:27,day:1},
-  {asset:'bow',x:31,y:44,w:7,z:430,day:1},
+  {asset:'cnTree',x:31,y:82,w:30,day:1},
+  {asset:'cnLantern',x:73,y:35,w:9,day:3},
+  {asset:'cnKnot',x:50,y:39,w:7,day:1},
   {asset:'horse',x:71,y:87,w:18,day:2,note:'嘘，替隔壁的小朋友送了趟礼物。'},
   {asset:'bear',x:84,y:93,w:10,day:2},
   {asset:'gifts',x:35,y:93,w:16,day:3,gift:{day:3,title:'柿柿如意',text:'打开最小的盒子，里面是一枚柿子形的小铃铛。\n\n轻轻一摇，屋檐上的雪便簌簌落了下来。'}}

@@ -6,6 +6,8 @@
 
 **[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　点房型缩略图换屋，点「看空屋」收起摆件。想听歌，点播放。
 
+[逛素材图鉴](https://moonlitvee.github.io/winter-room/catalog.html?v=9#collection) · 中式、日式、欧式各有一棵圣诞树和八件配套素材。让小机随意混搭，哪间屋子都能放。
+
 ## 把钥匙交给你的小机 🔑
 
 找一个能打开链接、修改文件并把成品发给你的 AI，把下面这段话复制给它就好。
@@ -42,7 +44,7 @@
 
 ## 想先逛逛？
 
-下载并解压上面的空屋 ZIP，打开 `catalog.html`，就能逛 8 间样板房、看 39 件摆件、试听 3 首原创小曲。打开 `index.html` 看到空屋也很正常，钥匙还在你手里呢。
+下载并解压上面的空屋 ZIP，打开 `catalog.html`，就能逛 8 间样板房、看 66 件摆件、试听 3 首原创小曲。打开 `index.html` 看到空屋也很正常，钥匙还在你手里呢。
 
 [🎧 先听 30 秒圣诞小曲](winter-room-sampler.mp3)
 
