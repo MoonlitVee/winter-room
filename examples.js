@@ -1,0 +1,57 @@
+const reading={
+  bgm:'frost',
+  title:'雪夜书房',mascot:'claude',start:'2026-12-18',
+  days:[
+    {title:'先挑一本书',text:'把书架搬到壁灯下面，书脊上的烫金全都亮了。',at:[44,88]},
+    {title:'给窗边留个座',text:'挑了张能窝进去的沙发。',at:[55,90]},
+    {title:'今晚读到哪儿',text:'可可在小桌上。翻翻书架，里面夹了张纸条。',at:[65,94]}
+  ],
+  items:[
+    {asset:'shelf',x:59,y:69,w:24,day:1,note:'最顺手的那一格留给你。',gift:{day:3,title:'一张书签',text:'愿你每晚都能留一点只属于自己的时间。'}},
+    {asset:'fire',x:84,y:73,w:27,day:1},
+    {asset:'rug',x:42,y:96,w:55,h:25,day:2,z:0},
+    {asset:'sofa',x:21,y:78,w:37,day:2},
+    {asset:'table',x:39,y:88,w:15,day:3,note:'加了两颗棉花糖。'},
+    {asset:'globe',x:58,y:24,w:6,day:3}
+  ]
+};
+const pine={
+  bgm:'bells',
+  title:'松针与铃铛',mascot:'gemini',start:'2026-12-18',
+  days:[
+    {title:'窗边的树',text:'今晚从山里搬来一棵树。',at:[48,89]},
+    {title:'一颗星',text:'站远一点，星尖刚好挨着横梁。',at:[53,92]},
+    {title:'圣诞早晨',text:'请拆开树下的礼物。',at:[63,93]}
+  ],
+  items:[
+    {asset:'rug',x:52,y:97,w:68,h:27,day:1,z:0},
+    {asset:'fir',x:35,y:79,w:33,day:1,note:'叶子上还有一点松香。'},
+    {asset:'star',x:35,y:18,w:6,day:2},
+    {asset:'fire',x:76,y:74,w:31,day:1},
+    {asset:'socks',x:68,y:55,w:10,z:390,day:2},
+    {asset:'dog',x:82,y:91,w:16,day:2,note:'嘘，睡着了。'},
+    {asset:'gifts',x:38,y:92,w:19,day:3,gift:{day:3,title:'山里的第一场雪',text:'我数到第一百片的时候，你就来了。'}}
+  ]
+};
+const music={
+  bgm:'midnight',
+  title:'听雪唱片室',mascot:'gpt',start:'2026-12-18',
+  days:[
+    {title:'试音',text:'唱机摆在窗边。落针前留三秒，听听外面的雪。',at:[43,90]},
+    {title:'多了一位听众',text:'才弹了四个和弦，第一排已经有人睡着了。',at:[59,92]},
+    {title:'唱片的 B 面',text:'今晚最后一首歌留给你。唱机旁边的信封，拆开看看？',at:[46,94]}
+  ],
+  items:[
+    {asset:'rug',x:51,y:97,w:72,h:30,day:1,z:0},
+    {asset:'vinyl',x:16,y:73,w:17,day:1,note:'从靠左的格子抽一张吧，那里全是慢歌。'},
+    {asset:'lamp',x:33,y:70,w:12,day:1},
+    {asset:'chair',x:38,y:79,w:21,day:1},
+    {asset:'piano',x:71,y:73,w:32,day:2},
+    {asset:'guitar',x:89,y:79,w:10,day:2},
+    {asset:'cat',x:70,y:91,w:16,day:2,note:'呼噜声倒是很合拍。'},
+    {asset:'wreath',x:61,y:31,w:14,day:3},
+    {asset:'moon',x:42,y:38,w:8,day:3},
+    {asset:'letter',x:21,y:83,w:10,day:3,gift:{day:3,title:'双人演出票',text:'座位：窗边，靠在一起。\n开场：你把耳机分给我的那一刻。'}}
+  ]
+};
+window.examples=[reading,pine,music];
