@@ -59,9 +59,9 @@
 </g></svg>
 </button></section></div>
 <article><small id="date"></small><h2 id="title"></h2><p id="text"></p></article>
-<nav aria-label="回看日记"></nav><footer><a href="mobile.html?v=10#5">← 回川西小院</a><button id="preview" aria-pressed="false">预演八天</button></footer></main>
+<nav aria-label="回看日记"></nav><footer><a href="mobile.html?v=12#5">← 回川西小院</a><button id="preview" aria-pressed="false">预演八天</button></footer></main>
 <dialog><form method="dialog"><button aria-label="关闭">×</button></form><h2></h2><p></p></dialog>
-<script src="catalog.js"></script><style>
+<script src="i18n.js"></script><script src="catalog.js"></script><script>localizeBuiltins(window.catalog)</script><style>
 main{max-width:900px}header{padding:8px 4px 14px}header small{letter-spacing:.06em}
 body{background:radial-gradient(ellipse at top,#692f20,#241314 68%) fixed}
 #scene div.item{pointer-events:none}
@@ -118,12 +118,12 @@ const realStart='2026-12-18';
 window.roomPlan={title:'腊味圣诞树',start:realStart,background:'chengdu.webp',mascot:'gpt',bgm:song,
  days:story.map(([title,text,whisper])=>({title,text,whisper,at:[46,95],size:12})),items};
 </script>
-<script src="synth.js"></script><script src="music.js"></script><script src="room.js"></script>
+<script>localizeBuiltins(window.roomPlan)</script><script src="synth.js"></script><script src="music.js?v=12"></script><script src="room.js?v=12"></script>
 <script>
 const preview=document.querySelector('#preview');
 function decorate(){
  room.querySelectorAll('.item').forEach(el=>{
-  if(el.firstChild.alt==='麻辣香肠')el.classList.add('meat');
+  if(el.firstChild.alt===tr('麻辣香肠'))el.classList.add('meat');
  });
  if(selected===6)room.lastElementChild.classList.add('lost');
 }
@@ -131,7 +131,7 @@ new MutationObserver(decorate).observe(room,{childList:true});decorate();
 preview.onclick=()=>{
  const on=p.start===realStart;
  p.start=on?'2020-12-18':realStart;
- preview.textContent=on?'回到今天':'预演八天';
+ preview.textContent=on?tr('回到今天'):tr('预演八天');
  preview.setAttribute('aria-pressed',String(on));
  reloadRoom();
  if(on){selected=0;draw()}

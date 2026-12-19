@@ -1,3 +1,4 @@
+window.tr ??= text=>text;
 // The reader accepts data only. Never load scripts, URLs or markup from a room file.
 (()=>{
 const main=document.querySelector('main'),pan=document.querySelector('.pan');
@@ -27,11 +28,12 @@ dialog{max-height:83dvh;overflow:auto}dialog button{width:44px;height:44px;backg
 `;
 document.head.append(style);
 const bar=document.createElement('div');bar.className='bar';pan.before(bar);
-bar.innerHTML='<span></span><button>看全景</button>';
+bar.innerHTML='<span></span><button></button>';bar.lastChild.textContent=tr('看全景');
 const toggle=bar.querySelector('button');
-toggle.onclick=()=>{const all=pan.classList.toggle('all');toggle.textContent=all?'放大逛逛':'看全景';if(!all)pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2};
+toggle.onclick=()=>{const all=pan.classList.toggle('all');toggle.textContent=all?tr('放大逛逛'):tr('看全景');if(!all)pan.scrollLeft=(pan.scrollWidth-pan.clientWidth)/2};
 const footer=document.createElement('div');footer.className='reader';main.append(footer);
 footer.innerHTML='<label>打开我的小屋<input type="file" accept=".json,application/json"></label><button hidden>回到样板房</button><p role="status">选择小机发来的 JSON 文件。只在本机读取，不上传。</p><div></div>';
+window.translateUI?.(footer);
 const key='winter-room.mobile.1',status=footer.querySelector('p'),back=footer.querySelector('button'),file=footer.querySelector('input');
 const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
 function validate(data){
@@ -66,13 +68,13 @@ style.textContent+=`
 .empty #scene .item,.empty #agent{display:none!important}
 `;
 const mode=document.createElement('button');
-mode.textContent='看空屋';
+mode.textContent=tr('看空屋');
 bar.firstChild.replaceWith(mode);
 mode.style.display='block';
-mode.onclick=()=>{mode.textContent=pan.classList.toggle('empty')?'看布置':'看空屋'};
+mode.onclick=()=>{mode.textContent=pan.classList.toggle('empty')?tr('看布置'):tr('看空屋')};
 const demo=()=>{
  const gallery=document.createElement('a');
- gallery.href='catalog.html?v=9#collection';gallery.textContent='逛素材图鉴 · 中式 / 日式 / 欧式';
+ gallery.href='catalog.html?v=12#collection';gallery.textContent=tr('逛素材图鉴 · 中式 / 日式 / 欧式');
  footer.lastChild.append(gallery);
  const names=window.roomTypes;
  const chosen=location.hash.slice(1);
@@ -82,7 +84,7 @@ const demo=()=>{
   openRoom({plan:{...sample,start:'2020-12-18'}});
   for(const b of chooser.children)b.setAttribute('aria-pressed',b.dataset.index===String(i));
  }
- document.querySelector('header small').textContent='✦  样板房';
+ document.querySelector('header small').textContent=tr('✦  样板房');
  for(const i of window.roomOrder){
   const b=document.createElement('button'),img=new Image();
   b.dataset.index=i;img.alt='';img.src='assets/'+(window.examples[i].background||'room.webp');
@@ -95,8 +97,8 @@ const demo=()=>{
 };
 function personal(data){
  openRoom(data);back.hidden=false;footer.lastChild.replaceChildren();
- chooser.hidden=true;pan.classList.remove('empty');mode.hidden=true;document.querySelector('header small').textContent='✦  我的小屋';
- status.textContent='已记在此浏览器。回到样板房会清除这里的副本，请保留原文件。'
+ chooser.hidden=true;pan.classList.remove('empty');mode.hidden=true;document.querySelector('header small').textContent=tr('✦  我的小屋');
+ status.textContent=tr('已记在此浏览器。回到样板房会清除这里的副本，请保留原文件。')
 }
 if(saved)personal(saved);else demo();
 back.onclick=()=>{try{localStorage.removeItem(key)}catch{}location.reload()};
@@ -106,9 +108,9 @@ file.onchange=async()=>{
  if(f.size>16*1024*1024)throw Error();
  const raw=await f.text(),data=validate(JSON.parse(raw));
  personal(data);
- try{localStorage.setItem(key,raw)}catch{try{localStorage.removeItem(key)}catch{}status.textContent='仅本次打开，请保留文件，下次重新选择。'}
+ try{localStorage.setItem(key,raw)}catch{try{localStorage.removeItem(key)}catch{}status.textContent=tr('仅本次打开，请保留文件，下次重新选择。')}
  reloadRoom();window.scrollTo(0,0)
- }catch{status.textContent='打不开这个文件，请选择小机生成的 winter-room.json（最大 16 MB）。'}
+ }catch{status.textContent=tr('打不开这个文件，请选择小机生成的 winter-room.json（最大 16 MB）。')}
  finally{file.value=''}
 };
 })();
@@ -117,12 +119,12 @@ file.onchange=async()=>{
 (()=>{
  const scene=document.querySelector('#scene'),dialog=document.querySelector('dialog');
  const link=document.createElement('a');
- link.href='chuan.html';link.textContent='闻到香味了？去树背后看看 →';
+ link.href='chuan.html?v=12';link.textContent=tr('闻到香味了？去树背后看看 →');
  link.style.cssText='display:block;margin-top:16px;background:#7c3023;color:#fff4de;text-align:center';
  scene.addEventListener('click',e=>{
-  if(!document.querySelector('.houses').hidden &&
+  if(document.querySelector('.houses:not([hidden])') &&
     window.roomPlan.background==='chengdu.webp' &&
-    e.target.closest('button.item')?.querySelector('img')?.alt==='中国结灯笼圣诞树'){
+    e.target.closest('button.item')?.querySelector('img')?.alt===tr('中国结灯笼圣诞树')){
    dialog.append(link)
   }
  });

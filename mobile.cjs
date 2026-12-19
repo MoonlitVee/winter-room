@@ -19,6 +19,6 @@ if(Buffer.byteLength(data)>16*1024*1024)throw Error('请压缩自制图片至 16
 fs.mkdirSync('private-output',{recursive:true});
 fs.writeFileSync('private-output/winter-room.json',data);
 if(process.argv.includes('--build-reader')){
- const html=read('index.html').replace('catalog.js','catalog.js?v=9').replace('<script src="plan.js"></script>','<script src="examples.js?v=9"></script><script src="mobile.js?v=9"></script>');
+ const html=read('index.html').replace('catalog.js','catalog.js?v=9').replace('<script src="plan.js"></script><script>localizeEmpty()</script>','<script src="examples.js?v=9"></script><script>localizeSamples()</script><script src="mobile.js?v=12"></script>');
  fs.writeFileSync('mobile.html',html);
 }

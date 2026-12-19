@@ -61,11 +61,11 @@
 <article><small id="date"></small><h2 id="title"></h2><p id="text"></p></article>
 <nav aria-label="回看日记"></nav><h2>空屋 · 8 种房型</h2><nav id="houses"></nav><h2 id="collection">素材图鉴 · 66 件</h2><nav id="filters"></nav><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px"></div></main>
 <dialog><form method="dialog"><button aria-label="关闭">×</button></form><h2></h2><p></p></dialog>
-<script src="catalog.js?v=9"></script><script src="examples.js?v=9"></script>
+<script src="i18n.js"></script><script src="catalog.js?v=9"></script><script>localizeBuiltins(window.catalog)</script><script src="examples.js?v=9"></script><script>localizeSamples()</script>
 <script>
 window.roomPlan=examples[Number(new URLSearchParams(location.search).get('sample'))]||examples[0];
 roomPlan.start='2000-12-18';
-roomPlan.title+=' · 示例';
+roomPlan.title+=' · '+tr('示例');
 for(const i of window.roomOrder){
  const a=document.createElement('a'),img=new Image(),file=examples[i].background||'room.webp';
  a.href='assets/'+file;img.src=a.href;img.alt='';img.style='width:100%;display:block;border-radius:7px';
@@ -75,7 +75,7 @@ for(const i of window.roomOrder){
 const byStyle=prefix=>Object.keys(catalog).filter(k=>k.startsWith(prefix));
 const groups={'全部':Object.keys(catalog),'中式':byStyle('cn'),'日式':byStyle('jp'),'欧式':byStyle('eu'),'家具':'sofa fire shelf rug table chair lamp cnChair cnTable cnScreen jpKotatsu jpChair jpLamp euChair euTable euFire euMirror'.split(' '),'兴趣':'vinyl guitar piano easel telescope typewriter'.split(' '),'圣诞树与挂饰':'fir socks swag star wreath bow bells ruby lilac flake ginger cane moon cnTree cnLantern cnKnot jpTree jpBall jpCrane euTree euBauble'.split(' '),'摆件与宠物':'dog globe cat soldier bear horse lantern poinsettia cottage cnPlum jpCat euCandles euHorse'.split(' '),'礼物与点心':'gifts parcel letter cookies cnGift cnOranges jpGift jpTea euGift'.split(' ')};
 for(const [group,keys] of Object.entries(groups)){
- const b=document.createElement('button');b.textContent=group+' · '+keys.length;
+ const b=document.createElement('button');b.textContent=tr(group)+' · '+keys.length;
  document.querySelector('#filters').append(b);
  b.onclick=()=>{
  document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-current',x===b));
@@ -89,4 +89,4 @@ for(const [group,keys] of Object.entries(groups)){
  }
 }
 document.querySelector('#filters button').click();
-</script><script src="scores.js"></script><script src="synth.js"></script><script src="music.js"></script><script src="room.js"></script></body></html>
+</script><script src="scores.js"></script><script>localizeBuiltins(window.scores)</script><script src="synth.js"></script><script src="music.js?v=12"></script><script src="room.js?v=12"></script></body></html>

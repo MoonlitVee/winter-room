@@ -1,3 +1,4 @@
+window.tr ??= text=>text;
 const $=s=>document.querySelector(s), room=$('#scene'), agent=$('#agent');
 let p=window.roomPlan;
 function assetUrl(name){return window.roomArt?.[name]||"assets/"+name}
@@ -23,9 +24,9 @@ function place(el,{x,y,w,h,z}){
 function draw(){
   const day=p.days[selected];
   setMusic(day?('bgm' in day?day.bgm:p.bgm):null);
-  const d=p.days[selected]||{title:'门还没开',text:'我们 '+p.start+' 见。'};
+  const d=p.days[selected]||{title:tr('门还没开'),text:tr('我们 {date} 见。').replace('{date}',p.start)};
   $('#title').textContent=d.title;$('#text').textContent=d.text;
-  $('#date').textContent=selected<0?'✦':'DAY '+(selected+1)+'  ·  '+(selected<today?'回看':'最新');
+  $('#date').textContent=selected<0?'✦':'DAY '+(selected+1)+'  ·  '+(selected<today?tr('回看'):tr('最新'));
   room.querySelectorAll('.item').forEach(el=>el.remove());
   const [x,y]=d.at||[50,94];agent.hidden=selected<0||p.mascot===null;
   place(agent,{x,y,w:d.size||13,z:d.z??999});
@@ -35,7 +36,7 @@ function draw(){
     const gift=item.gift&&item.gift.day<=selected+1?item.gift:null;
     const el=document.createElement(gift||item.note?'button':'div');
     const img=new Image();img.src=assetUrl(item.file||item.asset+'.webp');
-    img.alt=item.name||window.catalog[item.asset]||'摆件';
+    img.alt=item.name||window.catalog[item.asset]||tr('摆件');
     el.className=gift?'item gift':'item';el.append(img);place(el,item);
     if(el.tagName==='BUTTON')el.onclick=()=>popup(gift?.title||img.alt,gift?.text||item.note);
     room.append(el)
@@ -44,7 +45,7 @@ function draw(){
   timeline.replaceChildren();
   p.days.forEach((day,i)=>{
     const b=document.createElement('button'),date=new Date(Date.parse(p.start)+86400000*i);
-    b.disabled=i>today;b.textContent=(date.getUTCMonth()+1)+'.'+date.getUTCDate()+(b.disabled?' 🔒':'');
+    b.disabled=i>today;b.textContent=(document.documentElement.lang==='en'?date.toLocaleDateString('en',{month:'short',day:'numeric',timeZone:'UTC'}):(date.getUTCMonth()+1)+'.'+date.getUTCDate())+(b.disabled?' 🔒':'');
     if(i===selected)b.setAttribute('aria-current','true');
     b.onclick=()=>{if(i<=latest()){selected=i;draw();timeline.children[i].focus({preventScroll:true})}};
     timeline.append(b)

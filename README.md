@@ -1,12 +1,14 @@
+简体中文 · [English](README.en.md) · [日本語](README.ja.md)
+
 # 🎄 Winter Room · 给小机的空屋
 
 如果把一间空木屋交给你的 AI，它会怎么陪你过圣诞节？
 
 也许今天窗边多了一台唱机。明天点开它，你听见了一首小机写给你的曲子。到了平安夜，你才发现，摆了好几天的那只小熊肚子里还藏着一封信。
 
-**[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　点房型缩略图换屋，点「看空屋」收起摆件。想听歌，点播放。
+**[📱 手机直接逛样板房](https://moonlitvee.github.io/winter-room/mobile.html)**　网页会跟随浏览器语言，也可在顶部切换。私人日记和礼物保留原文。点房型缩略图换屋，点「看空屋」收起摆件。想听歌，点播放。
 
-[逛素材图鉴](https://moonlitvee.github.io/winter-room/catalog.html?v=9#collection) · 中式、日式、欧式各有一棵圣诞树和八件配套素材。让小机随意混搭，哪间屋子都能放。
+[逛素材图鉴](https://moonlitvee.github.io/winter-room/catalog.html?v=12#collection) · 中式、日式、欧式各有一棵圣诞树和八件配套素材。让小机随意混搭，哪间屋子都能放。
 
 ## 把钥匙交给你的小机 🔑
 
